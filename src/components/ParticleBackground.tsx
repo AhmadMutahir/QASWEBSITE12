@@ -25,11 +25,13 @@ function generateParticles(count: number) {
 function Particles({ count = 200 }: { count?: number }) {
   const mesh = useRef<THREE.Points>(null);
   const [particles] = useState(() => generateParticles(count));
+  const timeRef = useRef(0);
 
-  useFrame((state) => {
+  useFrame((_state, delta) => {
     if (!mesh.current) return;
-    mesh.current.rotation.x = state.clock.elapsedTime * 0.02;
-    mesh.current.rotation.y = state.clock.elapsedTime * 0.03;
+    timeRef.current += delta;
+    mesh.current.rotation.x = timeRef.current * 0.02;
+    mesh.current.rotation.y = timeRef.current * 0.03;
   });
 
   const positionAttr = useMemo(
@@ -79,9 +81,12 @@ function DNAHelix() {
     return pts;
   }, []);
 
-  useFrame((state) => {
+  const timeRef = useRef(0);
+
+  useFrame((_state, delta) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y = state.clock.elapsedTime * 0.3;
+      timeRef.current += delta;
+      groupRef.current.rotation.y = timeRef.current * 0.3;
     }
   });
 
@@ -101,14 +106,16 @@ function FloatingBottle({ position }: { position: [number, number, number] }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const [speed] = useState(() => 0.5 + Math.random() * 0.5);
   const [offset] = useState(() => Math.random() * Math.PI * 2);
+  const timeRef = useRef(0);
 
-  useFrame((state) => {
+  useFrame((_state, delta) => {
     if (!meshRef.current) return;
+    timeRef.current += delta;
     meshRef.current.position.y =
-      position[1] + Math.sin(state.clock.elapsedTime * speed + offset) * 0.5;
-    meshRef.current.rotation.y = state.clock.elapsedTime * 0.5;
+      position[1] + Math.sin(timeRef.current * speed + offset) * 0.5;
+    meshRef.current.rotation.y = timeRef.current * 0.5;
     meshRef.current.rotation.z =
-      Math.sin(state.clock.elapsedTime * 0.3 + offset) * 0.1;
+      Math.sin(timeRef.current * 0.3 + offset) * 0.1;
   });
 
   return (

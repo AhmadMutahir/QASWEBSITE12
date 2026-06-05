@@ -463,7 +463,7 @@ export const products: Product[] = [
     subcategory: "Poultry Products",
     form: "Oral Solution",
     composition: "Each 100ml contains: Norfloxacin 20gm, Aminophylline 8gm, Guaifenisin 20gm",
-    dosage: "1gm amprozone-50 per 3-5 liters of drinking water daily for 5 days.",
+    dosage: "1ml per 3-5 liters of drinking water daily for 5 days.",
     packSize: "1 ltr",
     registrationNo: "126053",
     target: "Poultry",
